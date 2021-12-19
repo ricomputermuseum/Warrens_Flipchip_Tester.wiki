@@ -7,13 +7,14 @@ Warren Stearn's original wire-wrap prototype FlipChip tester was interfaced to a
 ![Warren's_FlipChip_Tester_Top](https://so-much-stuff.com/pdp8/repair/fc-tester/Warren's_FlipChip_Tester_Top.jpg)
 ![Warren's_FlipChip_Tester_Bottom](https://so-much-stuff.com/pdp8/repair/fc-tester/Warren's_FlipChip_Tester_Bottom.jpg)
 
-Warren passed away in 2017 and in 2018 his FlipChip tester software and design was put in the public domain.  This version of the tester still uses the PC parallel port interface. [Vince Slyngstad made an Eagle PCB design of the original FlipChip tester](http://svn.so-much-stuff.com/svn/trunk/Eagle/projects/Stearns%20Tester/) that still uses the PC parallel port interface and Warren's original software. 
+Warren passed away in 2017 and in 2018 his FlipChip tester software and design were put in the public domain. [Vince Slyngstad made an Eagle PCB design of the original FlipChip tester](http://svn.so-much-stuff.com/svn/trunk/Eagle/projects/Stearns%20Tester/) that still uses the PC parallel port interface and Warren's original software.
 
 ## Modifications to the original design to support a USB interface
 
 Since PCs with parallel ports are scarce we modified Vince's PCB by cutting and jumpering traces to bus all of the SPI GPIO chips together, and to configure each SPI GPIO chip with a unique hardware address.
 
-These modifications set the SPI Hardware Addresses of each IC to match the IC number.
+### These modifications set the SPI Hardware Addresses of each IC to match the IC number.
+
 	Add 10k pullup from IC1-15 to Vdd.
 	Add Ground to IC1-16, 17.
 	Add 10k pullup from IC2-16 to Vdd.
@@ -36,6 +37,22 @@ The FlipChip Tester needs to be supplied with +5V to power the FlipChip and the 
 The toggle switch needs to be set towards the right to enable +5V power to the FlipChip. The amber LED will illuminate when the +5V power to the FlipChip is on. You should turn off the +5V when installing or removing a FlipChip.
 
 The Green LED will turn on at the beginning of a test, and will stay on as long as no faults are found. The Yellow LED will illuminate when a test is running. The Red LED will illuminate if a fault is found during a test.
+
+## FTDI SPI Performance Issue
+
+We noticed that the performance of the SPI bus was significantly less than expected. We wrote a C# application SpitestGui to talk to a MCP23S17 SPI GPIO parts using a C232HM-DDHSL-0 cable so we could measure the SPI performance.
+
+During a SPI register write the SPI CS goes active (low),
+The SPI bus is idle for 243 us,
+The SPI SK, SO, and DI signals are active for 16 us,
+The SPI bus is idle for 243 us,
+The SPI SK, SO, and DI signals are active for 16 us,
+The SPI bus is idle for 1300 us,
+The SPI CS goes inactive (high). 
+
+With this timing we can only get one SPI transaction every 2.0 ms. During the 2 ms transaction the SPI bus is idle for more than 1300 us. Using this time we can only utilize 1.6% of the SPI bus bandwidth.
+
+Rewriting the FTDi SPI library to delete the delays would dramatically improve the SPI performance and the performance of the FlipChip tester.
 
 ## Windows C# FlipChip Tester Software
 
