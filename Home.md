@@ -1,6 +1,9 @@
-Welcome to the Warrens_Flipchip_Tester wiki!
+Welcome to Warren's Flipchip Tester wiki!
 
 Warren Stearn's original wire-wrap prototype FlipChip tester was interfaced to a PC parallel port. The C code that Warren wrote used porttalk to get to the parallel port and bit-bashed 5x SPI buses connected to the SPI GPIO chips on the tester. This worked fine as long as you like to work with a CLI, had a real parallel port on your PC, and were not running an OS newer than Windows 7.
+
+![Warren's_FlipChip_Tester_Top](https://so-much-stuff.com/pdp8/repair/fc-tester/Warren's_FlipChip_Tester_Top.jpg)
+![Warren's_FlipChip_Tester_Bottom](https://so-much-stuff.com/pdp8/repair/fc-tester/Warren's_FlipChip_Tester_Bottom.jpg)
 
 
  as modified for a SPI interface.
