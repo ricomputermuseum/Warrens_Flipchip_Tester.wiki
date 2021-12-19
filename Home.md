@@ -9,7 +9,7 @@ Warren Stearn's original wire-wrap prototype FlipChip tester was interfaced to a
 
 Warren passed away in 2017 and in 2018 his FlipChip tester software and design were put in the public domain. [Vince Slyngstad made an Eagle PCB design of the original FlipChip tester](http://svn.so-much-stuff.com/svn/trunk/Eagle/projects/Stearns%20Tester/) that still uses the PC parallel port interface and Warren's original software.
 
-## Modifications to the original design to support a USB interface
+## Hardware Modifications to the original design to support a USB interface
 
 Since PCs with parallel ports are scarce we modified Vince's PCB by cutting and jumpering traces to bus all of the SPI GPIO chips together, and to configure each SPI GPIO chip with a unique hardware address.
 
@@ -28,9 +28,11 @@ Since PCs with parallel ports are scarce we modified Vince's PCB by cutting and 
 
 The USB/SPI cable to interface the PC to the FlipChip tester is an FTDI C232HM-DDHSL-0. Digi-Key, Farnell, and Mouser usually have lots of them in stock for about $40. You can find technical details on the USB/SPI cable here: http://www.ftdichip.com/Products/Cables/USBMPSSE.htm
 
+### Implementing the FlipChip tester code with Visual Studio
+
 You must replace the standard Windows driver for the USB/SPI cable with the FTDI D2XX driver. You can download the Windows D2XX driver and installation guide here: http://www.ftdichip.com/Drivers/D2XX.htm
 
-The FTDI LibMPSSE-SPI library provides the SPI protocol for this application. A wrapper library provides an interface between this managed code application and the LibMPSSE-SPI library. Both the libMPSSE.dll and libMPSSEWrapper.dll files need to be in the same directory as the Warrens_Flipchip_Tester.exe file.
+The FTDI LibMPSSE-SPI library provides the SPI protocol for this application. A wrapper library, FTD2XX_NET.dll, provides an interface between this managed code application and the unmanaged code LibMPSSE-SPI library. Both the libMPSSE.dll and libMPSSEWrapper.dll files need to be in the same directory as the Warrens_Flipchip_Tester.exe file.
 
 The FlipChip Tester needs to be supplied with +5V to power the FlipChip and the SPI GPIO chips.
 
