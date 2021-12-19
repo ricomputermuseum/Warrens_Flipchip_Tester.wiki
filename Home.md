@@ -68,17 +68,17 @@ Modifications to the original FlipChip Tester PCB for the USB/SPI interface:
 		SI will be on all of these pins.
 
 	USB SPI connections on connector PC1:
-		Color	Pin Number	Name	Type		Description				Connector PC1
-		Red	1		Vcc	Output		3.3V @ 250mA source			4 Used for the RESET-N pullup
-		Orange	2	SCK	SK	Output		Serial Clock				8
-		Yellow	3	MOSI	DO	Output		Serial Data output			10
-		Green	4	MISO	DI	Input		Serial Data Input			26
-		Brown	5	#CS	CS	Output		Serial Chip Select			6
+		Color	Pin Number	Name	Type		Description			Connector PC1
+		Red	1		Vcc	Output		3.3V @ 250mA source		4 Used for the RESET-N pullup
+		Orange	2	SCK	SK	Output		Serial Clock			8
+		Yellow	3	MOSI	DO	Output		Serial Data output		10
+		Green	4	MISO	DI	Input		Serial Data Input		26
+		Brown	5	#CS	CS	Output		Serial Chip Select		6
 		Gray	6		GPIOL0	Input/Output	General Purpose input/output
 		Purple	7		GPIOL1	Input/Output	General Purpose input/output	
 		White	8		GPIOL2	Input/Output	General Purpose input/output	
 		Blue	9		GPIOL3	Input/Output	General Purpose input/output	
-		Black	10		Gnd	Gnd		Device ground				25
+		Black	10		Gnd	Gnd		Device ground			25
 
 		In the future I will connect one of the unused CS lines to the RESET-N signal.
 		The tester seems to work OK without it.
