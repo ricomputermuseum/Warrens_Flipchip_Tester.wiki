@@ -5,8 +5,11 @@ Warren Stearn's original wire-wrap prototype FlipChip tester was interfaced to a
 ![Warren's_FlipChip_Tester_Top](https://so-much-stuff.com/pdp8/repair/fc-tester/Warren's_FlipChip_Tester_Top.jpg)
 ![Warren's_FlipChip_Tester_Bottom](https://so-much-stuff.com/pdp8/repair/fc-tester/Warren's_FlipChip_Tester_Bottom.jpg)
 
+Warren passed away in 2017 and in 2018 his FlipChip tester software and design was put in the public domain.  This version of the tester still uses the PC parallel port interface. Vince Slyngstad made an Eagle PCB design of the original FlipChip tester that still used the PC parallel port interface and Warren's original software. 
 
- as modified for a SPI interface.
+
+
+as modified for a SPI interface.
 
 The USB/SPI cable is an FTDI C232HM-DDHSL-0. Digi-Key, Farnell, and Mouser usually have lots of them in stock for about $25. You can find technical details on the USB/SPI cable here: http://www.ftdichip.com/Products/Cables/USBMPSSE.htm
 
