@@ -69,7 +69,7 @@ Modifications to the original FlipChip Tester PCB for the USB/SPI interface:
 
 	USB SPI connections on connector PC1:
 		Color	Pin Number	Name	Type		Description			Connector PC1
-		Red	1		Vcc	Output		3.3V @ 250mA source		4 Used for the RESET-N pullup
+		Red	1		Vcc	Output		3.3V @ 250mA source		4 for the RESET-N pullup
 		Orange	2	SCK	SK	Output		Serial Clock			8
 		Yellow	3	MOSI	DO	Output		Serial Data output		10
 		Green	4	MISO	DI	Input		Serial Data Input		26
